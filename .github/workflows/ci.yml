@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [staging, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  branch-flow:
+    name: Branch flow
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Check source and target branches
+        env:
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          echo "PR: $HEAD -> $BASE"
+          if [ "$BASE" = "staging" ]; then
+            if ! echo "$HEAD" | grep -Eq '^(feat|fix|chore|refactor|perf|test|docs|build|ci)/'; then
+              echo "::error::Only feat/*, fix/*, chore/*, refactor/*, perf/*, test/*, docs/*, build/* or ci/* branches can merge into staging."
+              exit 1
+            fi
+          elif [ "$BASE" = "main" ]; then
+            if [ "$HEAD" != "staging" ] && ! echo "$HEAD" | grep -Eq '^hotfix/'; then
+              echo "::error::Only staging (or hotfix/*) can merge into main."
+              exit 1
+            fi
+          fi
+
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: hazri
+          POSTGRES_PASSWORD: 16ZXcVXQB0fEHBPzBgXkv3syxxh1EPbLWL1pRqYhPoT05EP
+          POSTGRES_DB: hazri-db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hazri -d hazri-db"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://hazri:16ZXcVXQB0fEHBPzBgXkv3syxxh1EPbLWL1pRqYhPoT05EP@localhost:5432/hazri-db?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install (runs prisma generate)
+        run: npm ci
+      - name: Format
+        run: npm run format:check
+      - name: Lint (no any, no Prisma outside repositories)
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Apply migrations to the CI database
+        run: npm run db:deploy
+      - name: E2E tests
+        run: npm run test:e2e
+      - name: Build
+        run: npm run build
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          build-args: APP_VERSION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

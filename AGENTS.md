@@ -39,3 +39,29 @@ When a task depends on how the app behaves in production - an error users hit, a
 
 - The Observe MCP server answers those questions directly: errors with their traces and logs, slow operations, jobs, and what a release changed (`find_regressions`, `diff_release`). It is included on the Pro plan and above. In Claude Code: `claude mcp add observe --transport http https://observe-api.nestjs.com/mcp`, and the client opens a browser to approve. Other clients: https://www.observe.nestjs.com/documentation/mcp
 - Without it, the user can open the request or error in the Observe dashboard and click **Copy agent prompt**, which hands over that page's trace, stack and logs as text.
+
+## Hazri API: read first
+
+- **`docs/rules.md` is binding and overrides everything else.** Build what is asked, completely. Short replies. No invented features or labels.
+- Read `docs/architecture.md` before adding code, and `docs/database.md` before touching Prisma.
+- Product and platform context lives in the `hazri-web` repository: `docs/prd.md` and `docs/trd.md` (multi-tenancy, RLS, fee ledger).
+
+## Project conventions
+
+- Default NestJS structure: one folder per feature module in `src/<feature>/` with `*.module.ts`, `*.controller.ts`, `*.service.ts`, `*.repository.ts`, `schemas/`, and specs beside the code.
+- Layers: **controller** (HTTP, request validation) -> **service** (business logic and rules, throws HTTP exceptions) -> **repository** (database only, Prisma calls, returns rows or null).
+- `PrismaService` is injected **only** into `*.repository.ts`. The linter fails the build otherwise.
+- Never use `any`. Use `unknown` and narrow, or the generated Prisma types.
+- Request validation uses Zod schemas through Nest's Standard Schema support: `@Body({ schema })`, `@Param('id', { schema })`.
+- ESM project: relative imports end in `.js`; use `import.meta.dirname`, not `__dirname`; tests run on Vitest (`vi.fn()`).
+- Every new environment variable goes in `src/config/env.schema.ts`, `.env.example` and `docs/deployment.md`.
+- Migrations: `npm run db:migrate -- --name <change>` locally only. Never run `migrate dev` or `migrate reset` against Neon.
+- Before committing: `npm run format`, `npm run lint`, `npm run typecheck`, `npm test`. Never use `--no-verify`.
+
+## NestJS
+
+This app uses NestJS 12, which is likely newer than what you know. https://docs.nestjs.com/llms.txt indexes its documentation, with a markdown page per chapter. Check Nest's first-party packages (config, throttler, schedule, bullmq, terminus and so on) before adding another library.
+
+## Prisma
+
+This app uses **Prisma 7** (pinned to 7.10.1). npm's `latest` tag for `prisma` points at Prisma 8 release candidates, so always install with an exact version. The client is generated into `src/generated/prisma` (git-ignored) and imported from `../generated/prisma/client.js`. The connection URL is in `prisma.config.ts`, not in the schema, and the client uses the `@prisma/adapter-pg` driver adapter.
