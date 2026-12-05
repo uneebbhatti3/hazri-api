@@ -1,0 +1,23 @@
+# Keep the build context small and free of secrets
+node_modules
+dist
+coverage
+src/generated
+.git
+.github
+.husky
+.vscode
+.idea
+*.log
+.env
+.env.*
+!.env.example
+docs
+test
+**/*.spec.ts
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+AGENTS.md
+CLAUDE.md
