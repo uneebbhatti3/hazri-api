@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\n/// Role picked in the \"Book a demo\" form on the website.\nenum ContactRole {\n  OWNER\n  PRINCIPAL\n  OFFICE_STAFF\n  TEACHER\n  OTHER\n\n  @@map(\"contact_role\")\n}\n\n/// A \"Book a demo\" request from the public website. Not school-owned (no school_id).\nmodel Contact {\n  id           String      @id @default(cuid())\n  name         String\n  schoolName   String      @map(\"school_name\")\n  role         ContactRole\n  city         String?\n  email        String\n  phone        String?\n  studentCount Int?        @map(\"student_count\")\n  message      String?\n  createdAt    DateTime    @default(now()) @map(\"created_at\") @db.Timestamptz(3)\n  updatedAt    DateTime    @updatedAt @map(\"updated_at\") @db.Timestamptz(3)\n\n  @@map(\"contacts\")\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -32,10 +32,10 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Contact\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"schoolName\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"school_name\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"ContactRole\"},{\"name\":\"city\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"studentCount\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"student_count\"},{\"name\":\"message\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"created_at\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\",\"dbName\":\"updated_at\"}],\"dbName\":\"contacts\",\"schema\":null}},\"enums\":{},\"types\":{}}")
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA"
+  strings: JSON.parse("[\"where\",\"Contact.findUnique\",\"Contact.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"Contact.findFirst\",\"Contact.findFirstOrThrow\",\"Contact.findMany\",\"data\",\"Contact.createOne\",\"Contact.createMany\",\"Contact.createManyAndReturn\",\"Contact.updateOne\",\"Contact.updateMany\",\"Contact.updateManyAndReturn\",\"create\",\"update\",\"Contact.upsertOne\",\"Contact.deleteOne\",\"Contact.deleteMany\",\"having\",\"_count\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Contact.groupBy\",\"Contact.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"name\",\"schoolName\",\"ContactRole\",\"role\",\"city\",\"email\",\"phone\",\"studentCount\",\"message\",\"createdAt\",\"updatedAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"set\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "PAsQDhwAACwAMB0AAAQAEB4AACwAMB8BAAAAASABAC0AISEBAC0AISMAAC4jIiQBAC8AISUBAC0AISYBAC8AIScCADAAISgBAC8AISlAADEAISpAADEAIQEAAAABACABAAAAAQAgDhwAACwAMB0AAAQAEB4AACwAMB8BAC0AISABAC0AISEBAC0AISMAAC4jIiQBAC8AISUBAC0AISYBAC8AIScCADAAISgBAC8AISlAADEAISpAADEAIQQkAAAyACAmAAAyACAnAAAyACAoAAAyACADAAAABAAgAwAABQAwBAAAAQAgAwAAAAQAIAMAAAUAMAQAAAEAIAMAAAAEACADAAAFADAEAAABACALHwEAAAABIAEAAAABIQEAAAABIwAAACMCJAEAAAABJQEAAAABJgEAAAABJwIAAAABKAEAAAABKUAAAAABKkAAAAABAQgAAAkAIAsfAQAAAAEgAQAAAAEhAQAAAAEjAAAAIwIkAQAAAAElAQAAAAEmAQAAAAEnAgAAAAEoAQAAAAEpQAAAAAEqQAAAAAEBCAAACwAwAQgAAAsAMAsfAQA4ACEgAQA4ACEhAQA4ACEjAAA5IyIkAQA6ACElAQA4ACEmAQA6ACEnAgA7ACEoAQA6ACEpQAA8ACEqQAA8ACECAAAAAQAgCAAADgAgCx8BADgAISABADgAISEBADgAISMAADkjIiQBADoAISUBADgAISYBADoAIScCADsAISgBADoAISlAADwAISpAADwAIQIAAAAEACAIAAAQACACAAAABAAgCAAAEAAgAwAAAAEAIA8AAAkAIBAAAA4AIAEAAAABACABAAAABAAgCRUAADMAIBYAADQAIBcAADcAIBgAADYAIBkAADUAICQAADIAICYAADIAICcAADIAICgAADIAIA4cAAAaADAdAAAXABAeAAAaADAfAQAbACEgAQAbACEhAQAbACEjAAAcIyIkAQAdACElAQAbACEmAQAdACEnAgAeACEoAQAdACEpQAAfACEqQAAfACEDAAAABAAgAwAAFgAwFAAAFwAgAwAAAAQAIAMAAAUAMAQAAAEAIA4cAAAaADAdAAAXABAeAAAaADAfAQAbACEgAQAbACEhAQAbACEjAAAcIyIkAQAdACElAQAbACEmAQAdACEnAgAeACEoAQAdACEpQAAfACEqQAAfACEOFQAAIQAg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"
 }
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -70,8 +70,8 @@ export interface PrismaClientConstructor {
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Contacts
+   * const contacts = await prisma.contact.findMany()
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -94,8 +94,8 @@ export interface PrismaClientConstructor {
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Contacts
+ * const contacts = await prisma.contact.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -188,7 +188,15 @@ export interface PrismaClient<
     extArgs: ExtArgs
   }>>
 
-    
+      /**
+   * `prisma.contact`: Exposes CRUD operations for the **Contact** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Contacts
+    * const contacts = await prisma.contact.findMany()
+    * ```
+    */
+  get contact(): Prisma.ContactDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {
