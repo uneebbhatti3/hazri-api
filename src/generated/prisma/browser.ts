@@ -17,4 +17,8 @@ import * as Prisma from './internal/prismaNamespaceBrowser.js'
 export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
-
+/**
+ * Model Contact
+ * A "Book a demo" request from the public website. Not school-owned (no school_id).
+ */
+export type Contact = Prisma.ContactModel

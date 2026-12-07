@@ -12,3 +12,31 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+/// Role picked in the "Book a demo" form on the website.
+enum ContactRole {
+  OWNER
+  PRINCIPAL
+  OFFICE_STAFF
+  TEACHER
+  OTHER
+
+  @@map("contact_role")
+}
+
+/// A "Book a demo" request from the public website. Not school-owned (no school_id).
+model Contact {
+  id           String      @id @default(cuid())
+  name         String
+  schoolName   String      @map("school_name")
+  role         ContactRole
+  city         String?
+  email        String
+  phone        String?
+  studentCount Int?        @map("student_count")
+  message      String?
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("contacts")
+}
