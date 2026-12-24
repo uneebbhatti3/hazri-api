@@ -78,11 +78,11 @@ Create the two services **after** the first image exists in GHCR (merge somethin
 5. **Health check path:** `/health`.
 6. **Environment variables:**
 
-   | Variable       | Value                                                                |
-   | -------------- | -------------------------------------------------------------------- |
-   | `NODE_ENV`     | `production`                                                         |
-   | `DATABASE_URL` | Neon branch, **pooled** host, restricted app role, `sslmode=require` |
-   | `CORS_ORIGINS` | Staging: `https://staging.hazri.io`. Production: `https://hazri.io`  |
+   | Variable       | Value                                                                                                   |
+   | -------------- | ------------------------------------------------------------------------------------------------------- |
+   | `NODE_ENV`     | `production`                                                                                            |
+   | `DATABASE_URL` | Neon branch, **pooled** host, restricted app role, `sslmode=require`                                    |
+   | `CORS_ORIGINS` | Staging: `https://staging.hazri.io`. Production: `https://hazri.io`. Also better-auth's trusted origins |
 
    Do not set `PORT` (Render provides it) or `APP_VERSION` (baked into the image). Storage and email variables are added when those features land.
 
@@ -97,14 +97,21 @@ See `docs/database.md` §7: one project on Postgres 18 in Singapore, branches `p
 
 The app validates these at startup (`src/config/env.schema.ts`) and refuses to start if one is missing or invalid.
 
-| Variable                | Where                      | Notes                                                   |
-| ----------------------- | -------------------------- | ------------------------------------------------------- |
-| `NODE_ENV`              | Render, `.env`             | `production` on Render                                  |
-| `PORT`                  | Render sets it             | Default 4000 locally and in the image                   |
-| `DATABASE_URL`          | Render, `.env`, CI         | Pooled connection used by the app                       |
-| `DATABASE_URL_UNPOOLED` | GitHub environment secrets | Direct connection, used only by `prisma migrate deploy` |
-| `CORS_ORIGINS`          | Render, `.env`             | Comma-separated exact origins. No wildcards             |
-| `APP_VERSION`           | Docker build argument      | Commit SHA, reported by `/health`                       |
+| Variable                | Where                      | Notes                                                                           |
+| ----------------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| `NODE_ENV`              | Render, `.env`             | `production` on Render                                                          |
+| `PORT`                  | Render sets it             | Default 4000 locally and in the image                                           |
+| `DATABASE_URL`          | Render, `.env`, CI         | Pooled connection used by the app                                               |
+| `DATABASE_URL_UNPOOLED` | GitHub environment secrets | Direct connection, used only by `prisma migrate deploy`                         |
+| `CORS_ORIGINS`          | Render, `.env`             | Comma-separated exact origins. No wildcards                                     |
+| `APP_VERSION`           | Docker build argument      | Commit SHA, reported by `/health`                                               |
+| `BETTER_AUTH_SECRET`    | Render, `.env`             | Session signing key, 32+ bytes (`openssl rand -base64 32`). One per environment |
+| `BETTER_AUTH_URL`       | Render, `.env`             | Public API URL, e.g. `https://api.hazri.io`                                     |
+| `GOOGLE_CLIENT_ID`      | Render, `.env`             | Google OAuth client. Redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google` |
+| `GOOGLE_CLIENT_SECRET`  | Render, `.env`             | Google OAuth client secret                                                      |
+| `RESEND_API_KEY`        | Render, `.env`             | Sends the welcome email (Resend template `welcome-school`)                      |
+| `ARCJET_KEY`            | Render, `.env`             | Arcjet actor key (`ajkey_`), site `hazri-api`. Rate limits and Shield           |
+| `ARCJET_ENV`            | `.env` only                | `development` locally so Arcjet accepts localhost. Never set on Render          |
 
 ## 5. Rollback
 

@@ -1,71 +1,141 @@
 {
-  "version": 1,
   "skills": {
+    "arcjet": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "0faa13ee0803257d3f1c14559881bd845b7697f5a1655d43b51b8895de930e9f",
+      "skillPath": "arcjet/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-agent-framework-go": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "9675425509cf52e18987d19ee07d4875a32002a3dccfb9bd0a1c0e965406f676",
+      "skillPath": "integrate-arcjet-guard-agent-framework-go/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-claude-agent-sdk-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "69189cbb4cbc2ca38c6e7335e61b6f21a6427e166a4e0f148052d6687461b640",
+      "skillPath": "integrate-arcjet-guard-claude-agent-sdk-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-claude-managed-agents-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "71061ae5a03a836978ba2bc1289c6cf0672bc0b817bb79c439f04312e393d581",
+      "skillPath": "integrate-arcjet-guard-claude-managed-agents-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-cloudflare-think": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "ffedc77c2790f528886724ad5254f4f665b7b1e7ffae3da46affca0e6b75b402",
+      "skillPath": "integrate-arcjet-guard-cloudflare-think/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-crewai": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "d56e6f02f0b0d099d56c9d9db080443d0a98c67499e6b4e4950d16b295c52d69",
+      "skillPath": "integrate-arcjet-guard-crewai/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-google-adk-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "8c4a834e4cb684dea9a08fd29f831e96adeee934d6aaf1a12e20fe71b81c7ed4",
+      "skillPath": "integrate-arcjet-guard-google-adk-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-langchain-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "60f5075a2bf5251cb565208414a39c21fadefda1e9fe4fb506f8d1bfa0c8a981",
+      "skillPath": "integrate-arcjet-guard-langchain-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-openai-agents-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "c8d9a90a785632c4ea10eadd20f8e8d5e32df9537314deb9a3bf0789fd22f67a",
+      "skillPath": "integrate-arcjet-guard-openai-agents-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
+    "integrate-arcjet-guard-strands-agents-py": {
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "computedHash": "c372610e25455e681883b3f28891cc8a9013ce6d4c287386aa219825244e8b0e",
+      "skillPath": "integrate-arcjet-guard-strands-agents-py/SKILL.md",
+      "source": "arcjet/skills",
+      "sourceType": "github"
+    },
     "prisma-cli": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-cli/SKILL.md",
-      "computedHash": "dda1db75abc22427cfdeaf615fcbd27def4a36e5b1d64e438d4aa904e6e98ded"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-client-api": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-client-api/SKILL.md",
-      "computedHash": "5dcc0793337151efa73a444e5adbc7e1c24180778e83b4fe94c9109c391bd333"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-compute": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-compute/SKILL.md",
-      "computedHash": "f8b9ade00c055bc7bd2d0b00c4838cc7e2a34064b0d08cf139100f64de9f82e9"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-database-setup": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-database-setup/SKILL.md",
-      "computedHash": "523066b1fe4b17a97d4f72f6190f8749815029a51a7e4fe190d8f74af1a8e74e"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-driver-adapter-implementation": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-driver-adapter-implementation/SKILL.md",
-      "computedHash": "07484627aea6cce4d0f94b4090ff9acc0caa7e104f9988b95abecf80132f4103"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-mongodb-upgrade": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-mongodb-upgrade/SKILL.md",
-      "computedHash": "5520dad1206102785bbc63bc3d3762dbf7832b48062c470d55285ae88a85f5eb"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-orm-setup": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-orm-setup/SKILL.md",
-      "computedHash": "189033ffe9977ac3d793220032ffd886a32779ee80039236978a9996c98dd737"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-postgres": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-postgres/SKILL.md",
-      "computedHash": "8d46220ef3c7aeea1e60f90f4333c272d69ef19081ea438f50d9c0ca4e956395"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-postgres-setup": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-postgres-setup/SKILL.md",
-      "computedHash": "24b1d2ffa2944c2aed64a79b9b38dd6c7d35abec7ed2f7c112ec39de1253c8f9"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-postgres-upgrade": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-postgres-upgrade/SKILL.md",
-      "computedHash": "8e1bc28abc1de753a0cdf486af68c064630d3e0be0fadf1161ad8f52257439a7"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-upgrade-v7": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "prisma-upgrade-v7/SKILL.md",
-      "computedHash": "d3f7e7862612eaba013c99fc51452a98a0071394f83014dff0d85514137955c1"
+      "source": "prisma/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
