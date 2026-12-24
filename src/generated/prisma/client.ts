@@ -44,3 +44,23 @@ export { Prisma }
  * A "Book a demo" request from the public website. Not school-owned (no school_id).
  */
 export type Contact = Prisma.ContactModel
+/**
+ * Model User
+ * Better Auth: a person who can sign in (email/password or Google).
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Session
+ * Better Auth: a signed-in browser session.
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Account
+ * Better Auth: a sign-in method of a user ("credential" holds the password hash, "google" the OAuth tokens).
+ */
+export type Account = Prisma.AccountModel
+/**
+ * Model Verification
+ * Better Auth: short-lived tokens (OAuth state, email verification).
+ */
+export type Verification = Prisma.VerificationModel
