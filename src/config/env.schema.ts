@@ -21,6 +21,19 @@ export const envSchema = z.object({
     ),
   /** Git commit SHA baked into the Docker image at build time. */
   APP_VERSION: z.string().default('dev'),
+  /** Signs Better Auth sessions and cookies. Generate with `openssl rand -base64 32`. */
+  BETTER_AUTH_SECRET: z.string().min(32),
+  /** Public URL of this API; Google redirects to `<BETTER_AUTH_URL>/api/auth/callback/google`. */
+  BETTER_AUTH_URL: z.url(),
+  /** Google OAuth client (Google Cloud console, OAuth client ID, type Web application). */
+  GOOGLE_CLIENT_ID: z.string().min(1),
+  GOOGLE_CLIENT_SECRET: z.string().min(1),
+  /** Resend API key, used to send transactional email. */
+  RESEND_API_KEY: z.string().startsWith('re_'),
+  /** Arcjet actor key (`ajkey_`), from the Arcjet console or `arcjet sites get-key`. */
+  ARCJET_KEY: z.string().startsWith('ajkey_'),
+  /** Set to `development` locally so Arcjet accepts localhost requests. Unset on Render. */
+  ARCJET_ENV: z.literal('development').optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

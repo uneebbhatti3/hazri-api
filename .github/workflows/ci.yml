@@ -54,6 +54,14 @@ jobs:
     env:
       NODE_ENV: test
       DATABASE_URL: postgresql://hazri:16ZXcVXQB0fEHBPzBgXkv3syxxh1EPbLWL1pRqYhPoT05EP@localhost:5432/hazri-db?schema=public
+      # Placeholders so env validation passes. No test calls Google or sends email;
+      # Arcjet rejects the fake key and its rules fail open.
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      BETTER_AUTH_URL: http://localhost:8000
+      GOOGLE_CLIENT_ID: ci-placeholder
+      GOOGLE_CLIENT_SECRET: ci-placeholder
+      RESEND_API_KEY: re_ci_placeholder
+      ARCJET_KEY: ajkey_ci_placeholder
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
